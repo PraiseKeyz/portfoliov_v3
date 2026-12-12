@@ -15,7 +15,7 @@ export function ContactSection() {
   return (
     <section id="contact" className="section-shell border-t border-border pt-24">
       <Reveal>
-        <p className="font-mono text-xs tracking-[0.1em] text-primary uppercase">04 / {contact.eyebrow}</p>
+        <p className="font-mono text-xs tracking-[0.1em] text-primary uppercase">06 / {contact.eyebrow}</p>
 
         <h2 className="mt-8 font-display text-5xl leading-[0.92] font-medium tracking-[-0.04em] text-foreground sm:text-7xl md:text-8xl">
           {contact.heading.map((line, index) => (

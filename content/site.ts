@@ -37,17 +37,20 @@ export type Project = {
 export const site = {
   name: 'Praise Adebayo',
   initials: 'PA',
-  role: 'Full-Stack Engineer',
+  role: 'Backend & Infrastructure Engineer',
+  url: 'https://www.praiseadebayo.tech',
   location: 'Nigeria · Remote',
   email: 'praiseoluwatobilobaadebayo@gmail.com',
   availability: 'Available for new opportunities',
   resumeUrl: '/Praise_Adebayo_Resume.pdf',
-  tagline: 'I move fluidly across the stack — from database schema to polished UI.',
+  tagline: 'I build and run production systems end to end.',
   description:
-    'An agile full-stack engineer with particular depth in backend systems and cloud infrastructure, building APIs, databases, and interfaces for production platforms — currently working across Nigerian startups while studying for a B.Sc. at Obafemi Awolowo University.',
+    'Backend & infrastructure engineer building production systems end to end: APIs, data models, background jobs, payments, auth, and the servers they run on. Currently at COMRAC Softwares and MyFitHub, and maintainer of Packform and Sentinel.',
 }
 
 export const nav: NavLink[] = [
+  { label: 'Experience', href: '#experience' },
+  { label: 'Open source', href: '#open-source' },
   { label: 'Work', href: '#work' },
   { label: 'Skills', href: '#skills' },
   { label: 'About', href: '#about' },
@@ -65,7 +68,7 @@ export const hero = {
   headingLines: ['Building', 'complete', 'products.'],
   accentWord: 'complete',
   description:
-    'I’m Praise — an agile full-stack engineer who moves comfortably from database schema to polished UI, with particular depth in backend systems and cloud infrastructure. Currently building production systems for startups across Nigeria.',
+    'I’m Praise, a backend & infrastructure engineer. I design the APIs, data models and background jobs, wire up payments and auth, run the servers, and ship the frontend when it’s needed. Currently building HR and fitness platforms used across Nigeria.',
 }
 
 export type BootLine =
@@ -99,13 +102,11 @@ export const skills: SkillCategory[] = [
   {
     title: 'Languages',
     description:
-      'The languages I reach for daily — TypeScript and JavaScript for almost everything I ship, with Rust and C++ from lower-level coursework and systems curiosity.',
+      'TypeScript for almost everything I ship, from NestJS APIs to Electron apps, with SQL wherever the data lives.',
     animation: 'editor',
     items: [
       { name: 'TypeScript', icon: 'typescript' },
       { name: 'JavaScript', icon: 'javascript' },
-      { name: 'Rust', icon: 'rust' },
-      { name: 'C++', icon: 'cpp' },
       { name: 'SQL', icon: 'generic' },
     ],
   },
@@ -136,7 +137,7 @@ export const skills: SkillCategory[] = [
   {
     title: 'Cloud & Infrastructure',
     description:
-      'Owning systems past the codebase — Dockerized deployments, Nginx reverse proxies with SSL, hardened Linux servers, and CI/CD pipelines that ship with confidence.',
+      'Owning systems past the codebase: Docker deployments, nginx with SSL, hardened Linux servers, Redis job queues, and CI/CD pipelines on GitHub Actions.',
     animation: 'pipeline',
     items: [
       { name: 'Docker', icon: 'docker' },
@@ -152,37 +153,31 @@ export const projects: Project[] = [
   {
     id: 'boxxcentral',
     title: 'BoxxCentral',
-    year: '2026',
+    year: '2026 · Sole engineer',
     description:
-      'An umbrella platform for a Nigerian entertainment complex — FilmBoxx private cinema, GymBoxx, BowlBoxx, and a lounge — with Flutterwave-powered cinema bookings, and role-based admin tooling behind cookie-based JWT auth with refresh-token rotation.',
-    tags: ['Next.js', 'NestJS', 'MongoDB', 'TypeScript', 'Flutterwave'],
+      'The platform for a Nigerian entertainment complex: FilmBoxx cinema, GymBoxx, BowlBoxx and a lounge. Flutterwave ticketing, role-based admin, JWT auth with refresh-token rotation, a WhatsApp booking assistant and ZKTeco gym door access, all on a self-managed VPS with isolated production and staging Postgres and Redis.',
+    tags: ['NestJS', 'Next.js', 'MongoDB', 'PostgreSQL', 'Redis', 'Docker', 'Flutterwave'],
     liveHref: 'https://boxxcentral.com',
+    featured: true,
   },
-    {
+  {
     id: 'gps360-academy',
     title: 'GPS360 Academy',
     year: '2025',
     description:
       'An e-learning platform with course management, progress tracking, interactive quizzes, and Stripe-powered course enrollment.',
     tags: ['Next.js', 'Node.js', 'Express', 'PostgreSQL', 'Stripe'],
-    liveHref: 'https://gps360academy.com',  },
-    {
-    id: 'myfithub',
-    title: 'MyFitHub',
-    year: '2025',
-    description:
-      'A fitness subscription platform connecting users to gyms, yoga, swimming, boxing, and wellness centers across Nigeria — architected the backend from the ground up, including a full Paystack subscription flow and a multi-vendor venue management system now serving 100+ active users and 15+ partner venues.',
-    tags: ['Node.js', 'TypeScript', 'PostgreSQL', 'Paystack'],
-    liveHref: 'https://myfithub.life',    featured: true,
+    liveHref: 'https://gps360academy.com',
   },
-    {
+  {
     id: 'layer3-cloud',
     title: 'Layer3 Cloud',
     year: '2025',
     description:
       'The full marketing website for a Nigerian cloud infrastructure company, designed and built for clean UI, performance, and responsive design.',
     tags: ['Next.js', 'Tailwind CSS'],
-    liveHref: 'https://layer3.cloud',  },
+    liveHref: 'https://layer3.cloud',
+  },
   {
     id: 'dailydrip',
     title: 'DailyDrip',
@@ -190,28 +185,97 @@ export const projects: Project[] = [
     description:
       'A mobile-first personal finance app built around time-locked envelope budgeting — locked category budgets auto-disburse daily allowances through a scheduled job system, enforcing spending discipline. Leading full product design end to end, from UI/UX wireframes through backend architecture and frontend implementation.',
     tags: ['NestJS', 'Next.js', 'PostgreSQL', 'TypeScript'],
-    liveHref: 'https://daily-drip-app.vercel.app',  },
+    liveHref: 'https://daily-drip-app.vercel.app',
+  },
+]
+
+export type ExperienceItem = {
+  role: string
+  company: string
+  period: string
+  type: string
+  summary: string
+  highlights: string[]
+  tags: string[]
+  href?: string
+}
+
+export const experience: ExperienceItem[] = [
   {
-    id: 'paysub',
-    title: 'PaySub',
-    year: 'Personal project',
+    role: 'Backend & Infrastructure Engineer',
+    company: 'COMRAC Softwares',
+    period: 'Jun 2026 – Present',
+    type: 'Contract · Part-time',
+    summary:
+      'Battalion HRMS, an HR, attendance and leave platform. I own the backend and infrastructure, build core features end to end, and ship the frontend for them too.',
+    highlights: [
+      'Built the attendance engine: versioned schedules and policies, overtime and shift swaps, background workers and live updates over SSE.',
+      'Wrote a standalone server for ZKTeco biometric devices, with a Redis command queue and automatic device user sync.',
+      'Delivered the leave module across six milestones, from policies and approval chains to balances and requests.',
+      'Hardened auth with a two-factor rework, server-checked sessions and per-module permissions; set up Docker deploys and CI.',
+    ],
+    tags: ['NestJS', 'Prisma', 'PostgreSQL', 'Redis', 'BullMQ', 'Next.js', 'Docker'],
+  },
+  {
+    role: 'Backend Engineer',
+    company: 'MyFitHub',
+    period: 'Aug 2025 – Present',
+    type: 'Contract · Part-time',
+    summary:
+      'A fitness subscription platform connecting members to gyms, yoga, swimming, boxing and wellness studios across Nigeria.',
+    highlights: [
+      'Architected the backend from scratch for a platform serving ~100 active users and 15+ partner venues.',
+      'Built Paystack subscriptions with webhooks, retries and abandoned-checkout reminders.',
+      'Shipped multi-location booking, recurring schedules and a transactional email system.',
+    ],
+    tags: ['Node.js', 'TypeScript', 'PostgreSQL', 'Paystack'],
+    href: 'https://myfithub.life',
+  },
+]
+
+export type OpenSourceProject = {
+  name: string
+  tagline: string
+  description: string
+  stats: string
+  tags: string[]
+  repo: string
+  npm?: string
+}
+
+export const openSource: OpenSourceProject[] = [
+  {
+    name: 'Packform',
+    tagline: 'Dieline → 3D model',
     description:
-      'A virtual top-up platform for airtime, data bundles, and utility bill payments, with a responsive React frontend and a REST API handling real-time transaction processing.',
-    tags: ['React', 'Node.js', 'Express', 'MongoDB'],
-    liveHref: 'https://pay-sub.vercel.app',  },
+      'Turns packaging dielines (PDF / AI) into true-scale, textured 3D models (.glb). It classifies the package, infers fold lines from path topology, folds cartons along a panel graph and bakes a fold animation. Ships a CLI, a typed Node API and a React viewer.',
+    stats: 'Published on npm · ~100 downloads a month',
+    tags: ['TypeScript', 'pdf.js', 'glTF', 'Three.js'],
+    repo: 'https://github.com/PraiseKeyz/Packform',
+    npm: 'https://www.npmjs.com/package/packform',
+  },
+  {
+    name: 'Sentinel',
+    tagline: 'Server security, one window',
+    description:
+      'A desktop app that watches your Linux servers over SSH with nothing to install on them. It detects brute force, SYN and HTTP floods, ARP and host-key spoofing and signs of intrusion, scores each server, and bans attackers through fail2ban, fleet-wide if you want.',
+    stats: 'Early release · MIT licensed',
+    tags: ['Electron', 'TypeScript', 'SSH', 'fail2ban'],
+    repo: 'https://github.com/PraiseKeyz/sentinel',
+  },
 ]
 
 export const about = {
   eyebrow: 'About',
-  heading: ['Comfortable on', 'both sides', 'of the stack.'],
+  heading: ['Backend first,', 'whole product', 'in view.'],
   paragraphs: [
-    'I’m an agile, full-stack engineer — equally comfortable designing a database schema, hardening a server, or building the interface someone actually taps through. I’ve built and run production systems for Nigerian startups, from a multi-vendor fitness subscription platform to a two-sided marketplace with KYC verification built into onboarding, often owning the product end to end, UI included.',
-    'Outside client work, I’m building DailyDrip, a personal finance app with time-locked budgeting, and studying for a B.Sc. at Obafemi Awolowo University.',
+    'I’m a backend & infrastructure engineer. I design schemas and APIs, write the background jobs, integrate payments and identity checks, harden the servers, and build the screens on top when the product needs them.',
+    'I work with COMRAC Softwares and MyFitHub, build open-source tools like Packform and Sentinel in my spare time, and study Industrial Chemistry at Obafemi Awolowo University.',
   ],
   facts: [
     { label: 'Based in', value: site.location },
-    { label: 'Focus', value: 'Full-stack — backend to UI' },
-    { label: 'Currently', value: 'Open to full-stack roles' },
+    { label: 'Focus', value: 'Backend, infrastructure & security' },
+    { label: 'Currently', value: 'Open to backend & platform roles' },
   ],
 }
 
