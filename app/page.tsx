@@ -15,11 +15,11 @@ export default function Page() {
       <SiteHeader />
       <main>
         <HeroSection />
+        <AboutSection />
         <ExperienceSection />
         <OpenSourceSection />
         <ProjectsSection />
         <SkillsSection />
-        <AboutSection />
         <ContactSection />
       </main>
       <SiteFooter />

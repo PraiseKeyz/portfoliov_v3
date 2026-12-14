@@ -49,11 +49,11 @@ export const site = {
 }
 
 export const nav: NavLink[] = [
+  { label: 'About', href: '#about' },
   { label: 'Experience', href: '#experience' },
   { label: 'Open source', href: '#open-source' },
   { label: 'Work', href: '#work' },
   { label: 'Skills', href: '#skills' },
-  { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ]
 
@@ -189,14 +189,30 @@ export const projects: Project[] = [
   },
 ]
 
+export type LogLine = {
+  scope: string
+  message: string
+  level?: 'ok' | 'info' | 'warn'
+}
+
+export type ExperienceStat = {
+  value: number
+  suffix?: string
+  prefix?: string
+  label: string
+}
+
 export type ExperienceItem = {
   role: string
   company: string
+  product: string
   period: string
   type: string
   summary: string
   highlights: string[]
   tags: string[]
+  stats: ExperienceStat[]
+  logs: LogLine[]
   href?: string
 }
 
@@ -215,6 +231,23 @@ export const experience: ExperienceItem[] = [
       'Hardened auth with a two-factor rework, server-checked sessions and per-module permissions; set up Docker deploys and CI.',
     ],
     tags: ['NestJS', 'Prisma', 'PostgreSQL', 'Redis', 'BullMQ', 'Next.js', 'Docker'],
+    product: 'battalion-hrms',
+    stats: [
+      { value: 100, suffix: '+', label: 'merged PRs' },
+      { value: 6, label: 'leave milestones shipped' },
+      { value: 5, label: 'permission levels per module' },
+    ],
+    logs: [
+      { scope: 'adms', message: 'punch received · device PF-X-01 · emp 0142', level: 'info' },
+      { scope: 'policy', message: 'status=on_time · schedule v3 · shift A', level: 'ok' },
+      { scope: 'sse', message: 'pushed attendance record → 3 clients', level: 'info' },
+      { scope: 'leave', message: 'request #881 → approval chain step 2/3', level: 'info' },
+      { scope: 'worker', message: 'weekly-absence scan · 0 flagged', level: 'ok' },
+      { scope: 'auth', message: '2FA verified · session bound to device', level: 'ok' },
+      { scope: 'queue', message: 'device cmd SYNC_USERS → PF-X-01 queued', level: 'info' },
+      { scope: 'ci', message: 'lint ✓ test ✓ build ✓ → deploy staging', level: 'ok' },
+      { scope: 'policy', message: 'overtime 1h40m → sent for review', level: 'warn' },
+    ],
   },
   {
     role: 'Backend Engineer',
@@ -230,6 +263,21 @@ export const experience: ExperienceItem[] = [
     ],
     tags: ['Node.js', 'TypeScript', 'PostgreSQL', 'Paystack'],
     href: 'https://myfithub.life',
+    product: 'myfithub-backend',
+    stats: [
+      { value: 100, prefix: '~', label: 'active members' },
+      { value: 15, suffix: '+', label: 'partner venues' },
+      { value: 60, suffix: '+', label: 'merged PRs' },
+    ],
+    logs: [
+      { scope: 'paystack', message: 'charge.success · ₦15,000 · plan monthly', level: 'ok' },
+      { scope: 'booking', message: 'session confirmed · Lekki branch · 07:00', level: 'info' },
+      { scope: 'email', message: 'reminder queued · 1h before session', level: 'info' },
+      { scope: 'checkout', message: 'abandoned cart → nudge sent', level: 'warn' },
+      { scope: 'schedule', message: 'weekly yoga renewed until paused', level: 'ok' },
+      { scope: 'refund', message: 'window check in Africa/Lagos · eligible', level: 'ok' },
+      { scope: 'digest', message: '4 PM studio digest · 12 bookings', level: 'info' },
+    ],
   },
 ]
 
@@ -240,7 +288,10 @@ export type OpenSourceProject = {
   stats: string
   tags: string[]
   repo: string
+  repoSlug: string
   npm?: string
+  npmPackage?: string
+  visual: 'packform' | 'sentinel'
 }
 
 export const openSource: OpenSourceProject[] = [
@@ -249,10 +300,13 @@ export const openSource: OpenSourceProject[] = [
     tagline: 'Dieline → 3D model',
     description:
       'Turns packaging dielines (PDF / AI) into true-scale, textured 3D models (.glb). It classifies the package, infers fold lines from path topology, folds cartons along a panel graph and bakes a fold animation. Ships a CLI, a typed Node API and a React viewer.',
-    stats: 'Published on npm · ~100 downloads a month',
+    stats: 'Published on npm',
     tags: ['TypeScript', 'pdf.js', 'glTF', 'Three.js'],
     repo: 'https://github.com/PraiseKeyz/Packform',
+    repoSlug: 'PraiseKeyz/Packform',
     npm: 'https://www.npmjs.com/package/packform',
+    npmPackage: 'packform',
+    visual: 'packform',
   },
   {
     name: 'Sentinel',
@@ -262,6 +316,8 @@ export const openSource: OpenSourceProject[] = [
     stats: 'Early release · MIT licensed',
     tags: ['Electron', 'TypeScript', 'SSH', 'fail2ban'],
     repo: 'https://github.com/PraiseKeyz/sentinel',
+    repoSlug: 'PraiseKeyz/sentinel',
+    visual: 'sentinel',
   },
 ]
 

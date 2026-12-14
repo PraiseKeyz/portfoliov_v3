@@ -82,7 +82,7 @@ export function HeroSection() {
       </div>
 
       <a
-        href="#experience"
+        href="#about"
         className="absolute bottom-10 left-6 z-10 hidden items-center gap-3 font-mono text-[10px] tracking-[0.1em] text-muted-foreground uppercase transition-colors hover:text-primary md:flex md:left-10"
       >
         Scroll to explore
