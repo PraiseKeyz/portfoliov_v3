@@ -471,6 +471,18 @@ html.custom-cursor-active [contenteditable='true'] {
   }
 }
 
+/* ---------- Logo ---------- */
+
+.logo-cursor {
+  animation: skill-cursor-blink 1.1s steps(2) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-cursor {
+    animation: none;
+  }
+}
+
 /* ---------- Spotlight cards (Experience, Open source) ---------- */
 
 .spotlight-card-glow {

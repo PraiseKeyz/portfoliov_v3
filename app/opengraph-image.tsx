@@ -22,8 +22,10 @@ export default function OpengraphImage() {
           fontFamily: 'monospace',
         }}
       >
-        <div style={{ display: 'flex', fontSize: 28, color: '#e9a63c' }}>
-          {site.initials} / portfolio
+        <div style={{ display: 'flex', alignItems: 'center', fontSize: 34, color: '#f3f3f1' }}>
+          <span style={{ color: '#e9a63c', marginRight: 16 }}>&gt;</span>
+          praise
+          <span style={{ display: 'flex', width: 18, height: 38, marginLeft: 4, background: '#e9a63c' }} />
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>
