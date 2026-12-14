@@ -20,7 +20,7 @@ export function SkillsSection() {
     <section id="skills" className="section-shell">
       <Reveal>
         <div className="flex flex-col justify-between gap-4 border-t border-border pt-6 sm:flex-row sm:items-end">
-          <p className="font-mono text-xs tracking-[0.1em] text-primary uppercase">02 / Skills</p>
+          <p className="font-mono text-xs tracking-[0.1em] text-primary uppercase">05 / Skills</p>
           <p className="max-w-xs font-mono text-xs leading-relaxed text-muted-foreground sm:text-right">
             The languages and tools I reach for most.
           </p>

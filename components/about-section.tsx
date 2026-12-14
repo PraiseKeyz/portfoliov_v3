@@ -6,7 +6,7 @@ export function AboutSection() {
     <section id="about" className="section-shell">
       <Reveal>
         <p className="border-t border-border pt-6 font-mono text-xs tracking-[0.1em] text-primary uppercase">
-          03 / {about.eyebrow}
+          01 / {about.eyebrow}
         </p>
       </Reveal>
 

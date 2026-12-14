@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Download } from 'lucide-react'
 
+import { Logo } from '@/components/logo'
 import { nav, site } from '@/content/site'
 
 const REVEAL_THRESHOLD = 90
@@ -42,9 +43,8 @@ export function SiteHeader() {
       <div
         className={`mx-auto flex w-full max-w-4xl items-center justify-between gap-4 rounded-full border border-border bg-surface/60 px-5 py-3 backdrop-blur-lg transition-shadow duration-300 ${scrolled ? 'shadow-lg shadow-black/20' : 'shadow-md shadow-black/10'}`}
       >
-        <a href="#top" className="shrink-0 font-mono text-sm tracking-tight text-foreground">
-          <span className="text-primary">{site.initials}</span>
-          <span className="text-muted-foreground"> / portfolio</span>
+        <a href="#top" aria-label={`${site.name}, back to top`} className="shrink-0 text-[15px]">
+          <Logo />
         </a>
 
         <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
